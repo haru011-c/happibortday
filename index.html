@@ -6,6 +6,7 @@
 <title>Happy Birthday Card</title>
 <meta name="claude:search" content="An interactive birthday card playground. Open the envelope, pop balloons to find love notes, hear a song playing, blow out cake candles, open a gift box with coupons, flip memory cards, and read a typed letter. Soft lavender and violet theme with sparkle trail and confetti.">
 <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+
 <style>
 :root{--bg:#f3ecff;--bg2:#ddd0fa;--card:#fcfaff;--ink:#4b3a6e;--soft:#7e6aa6;--pink:#a98bea;--lilac:#7f63d6;--peach:#cdb8f7;--mint:#c4e4ff;--shadow:rgba(95,70,160,.25);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -121,6 +122,20 @@ input{font:inherit;border:2px solid var(--lilac);background:transparent;color:va
 .sign{font-size:26px;color:var(--pink);margin-top:10px}
 .nav{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(env(safe-area-inset-bottom,0px) + 14px);display:flex;align-items:center;justify-content:space-between;gap:8px;z-index:3}
 .dots{display:flex;gap:6px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--soft);opacity:.35;transition:all .3s}.dots i.on{opacity:1;background:var(--lilac);transform:scale(1.5)}
+/* song player */
+.disc{position:relative;width:170px;height:170px;margin:12px auto 14px;border-radius:50%;border:6px solid #c9bbe8;background:linear-gradient(135deg,#eadfff,#a98bea);background-size:cover;background-position:center;box-shadow:0 12px 26px var(--shadow);animation:spin 8s linear infinite;animation-play-state:paused}
+.disc.on{animation-play-state:running}
+.disc:after{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;transform:translate(-50%,-50%);border-radius:50%;background:var(--card);border:6px solid #c9bbe8}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sname{font-weight:700;font-size:18px;color:var(--ink);margin:4px 0 0}
+.sart{color:var(--soft);font-size:17px;margin:2px 0 10px}
+.eq{display:flex;gap:4px;align-items:flex-end;justify-content:center;height:34px;margin:6px 0 8px}
+.eq i{width:6px;height:10px;border-radius:3px;background:var(--lilac);transition:height .3s}
+.eq.on i{animation:eqb .9s ease-in-out infinite alternate}
+.eq.on i:nth-child(2){animation-delay:-.3s}.eq.on i:nth-child(3){animation-delay:-.6s}.eq.on i:nth-child(4){animation-delay:-.15s}.eq.on i:nth-child(5){animation-delay:-.45s}
+@keyframes eqb{from{height:8px}to{height:34px}}
+.panel.cur>.disc{animation:spin 2s linear infinite;animation-play-state:paused}
+.panel.cur>.disc.on{animation-play-state:running}
 </style>
 </head>
 <body>
@@ -189,6 +204,15 @@ input{font:inherit;border:2px solid var(--lilac);background:transparent;color:va
     </div>
   </div>
 
+  <div class="panel" id="songp">
+  <h2>Your song 🎵</h2>
+  <div class="disc" id="disc" style="background-image:url(img/Eternal_Sunshine.webp),linear-gradient(135deg,#eadfff,#a98bea)"></div>
+  <div class="sname">Imperfect for You</div>
+  <div class="sart">Ariana Grande</div>
+  <div class="eq" id="eq"><i></i><i></i><i></i><i></i><i></i></div>
+  <button class="btn" id="pp">▶ Play</button>
+</div>
+
   <div class="panel" id="lp">
     <h2>A note for you</h2>
     <p id="type"></p>
@@ -235,6 +259,12 @@ input{font:inherit;border:2px solid var(--lilac);background:transparent;color:va
   var txt='On your special day I hope you feel as loved and enjoy every moment!.\n\nAlways thankful that you barge into my life wkwkwk i hope you stay kind even if life is getting a little annoying, You may not get tired of spending more year with me blehh.',tm=null;
   function typeIt(){clearInterval(tm);var i=0,el=$('type');el.textContent='';$('sg').style.opacity=0;tm=setInterval(function(){el.textContent=txt.slice(0,++i);if(i>=txt.length){clearInterval(tm);$('sg').style.opacity=1;burst(60)}},35)}
   $('again').onclick=typeIt;
+  /* song card */
+(function(){var a=$('bgm'),btn=$('pp'),disc=$('disc'),eq=$('eq');
+  function sync(){var on=!a.paused;btn.innerHTML=on?'&#10074;&#10074; Pause':'&#9654; Play';disc.classList.toggle('on',on);eq.classList.toggle('on',on);$('mus').textContent=on?'🔊':'🔇'}
+  btn.onclick=function(){if(a.paused)a.play().catch(function(){});else a.pause()};
+  a.addEventListener('play',sync);a.addEventListener('pause',sync);sync();
+})();
   $('sclose').onclick=function(){$('secret').classList.remove('show');$('bnote').textContent='🎉 You found everything! Aye!. 🎉'};
   $('mus').onclick=function(){var a=$('bgm');if(a.paused){a.play();this.textContent='🔊'}else{a.pause();this.textContent='🔇'}};
   $('close').onclick=function(){$('bgm').pause();$('mus').style.display='none';$('card').classList.remove('show');ps[cur].classList.remove('cur');cur=0;clearInterval(tm);$('intro').style.display='none';$('intro').classList.remove('gone');$('env').classList.remove('open');var l=$('lock');l.style.display='';void l.offsetWidth;l.classList.remove('gone');$('pw').value='';$('pwm').textContent='Tapos na, yun lang yun HAHHAHA';scrollTo(0,0)};
