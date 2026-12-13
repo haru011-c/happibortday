@@ -257,7 +257,7 @@ input{font:inherit;border:2px solid var(--lilac);background:transparent;color:va
   document.querySelectorAll('.cp').forEach(function(c){c.onclick=function(){c.classList.toggle('used');if(c.classList.contains('used')){var r=c.getBoundingClientRect();burst(30,r.left+r.width/2,r.top)}}});
   document.querySelectorAll('.flip').forEach(function(f){f.onclick=function(){f.classList.toggle('on')}});
   /* typed note */
-  var txt='On your special day I hope you feel as loved and enjoy every moment!.\n\nAlways thankful that you barged into my life wkwkwk i hope you stay kind even if life is getting a little annoying, You may not get tired of spending more year with me blehh.',tm=null;
+  var txt='On your special day I hope you feel as loved and enjoy every moment!.\n\nAlways thankful that you barged into my life wkwkwk i hope that you will always be gentle on yourself and stay kind even if life is getting a little annoying. Your subscription got renewed hopefully you wont get tired of spending more year with me blehh.',tm=null;
   function typeIt(){clearInterval(tm);var i=0,el=$('type');el.textContent='';$('sg').style.opacity=0;tm=setInterval(function(){el.textContent=txt.slice(0,++i);if(i>=txt.length){clearInterval(tm);$('sg').style.opacity=1;burst(60)}},35)}
   $('again').onclick=typeIt;
   /* song card */
